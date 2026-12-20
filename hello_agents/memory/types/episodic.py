@@ -432,7 +432,11 @@ class EpisodicMemory(BaseMemory):
                 user_id=episode.user_id,
                 timestamp=episode.timestamp,
                 importance=episode.importance,
-                metadata=episode.metadata
+                metadata={
+                    "session_id": episode.session_id,
+                    "context": episode.context,
+                    "outcome": episode.outcome,
+                }
             )
             memory_items.append(memory_item)
         return memory_items
